@@ -15,8 +15,11 @@ import sponsorSupporting from '../assets/images/sponsor-supporting.jpg';
 import sponsorDrinks from '../assets/images/sponsor-drinks.jpg';
 import sponsorLounge from '../assets/images/sponsor-lounge.jpg';
 import ProductionCredit from '../components/ProductionCredit.astro';
+import VideoPlayer from '../components/VideoPlayer.astro';
 import heroVideo from '../assets/video/hero-bars.mp4?url';
 import heroPosterSrc from '../assets/images/hero-bars-poster.jpg';
+import promoVideo from '../assets/video/home-2027-promo.mp4?url';
+import promoStill from '../assets/images/home-2027-promo-poster.jpg';
 import { HEADLINE_SPONSOR, SUPPORTING_SPONSORS, PRODUCER } from '../data/sponsors';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -37,6 +40,10 @@ const heroSupporting = SUPPORTING_SPONSORS.filter((sponsor) => sponsor.name !== 
 
 // Hero video poster (first frame of the video), as WebP.
 const heroPoster = await getImage({ src: heroPosterSrc, width: 1920, format: 'webp', quality: 80 });
+
+// The 2027 promo film, below "It's time to make a difference": hosted on the site and played in the
+// site's own player (the same one as the Gallery film). The still is a frame from it (10 seconds in).
+const promoPoster = await getImage({ src: promoStill, width: 1920, format: 'webp', quality: 80 });
 ---
 
 <Base active="home">
@@ -126,6 +133,11 @@ const heroPoster = await getImage({ src: heroPosterSrc, width: 1920, format: 'we
 
   <!-- Hosts, the evening, tables and sponsorship -->
   <section class="evening bg-bars bg-bars--fade-left">
+    <!-- Promo film: straddles the white section above and this dark one (the top half sits on white). -->
+    <div class="promo container-wide">
+      <VideoPlayer src={promoVideo} poster={promoPoster.src} title="Derby Gala Dinner 2027 promo film" />
+    </div>
+
     <div class="hosts">
       <HostRow
         label="Hosted by"
@@ -367,7 +379,7 @@ const heroPoster = await getImage({ src: heroPosterSrc, width: 1920, format: 'we
   /* ---------- It's time to make a difference ---------- */
 
   .difference {
-    padding: calc(123 * var(--u)) 0 calc(153 * var(--u));
+    padding: calc(123 * var(--u)) 0 calc(72 * var(--u));
   }
 
   .difference__inner {
@@ -402,7 +414,25 @@ const heroPoster = await getImage({ src: heroPosterSrc, width: 1920, format: 'we
   /* ---------- Dark section ---------- */
 
   .evening {
-    padding: calc(103 * var(--u)) 0 calc(146 * var(--u));
+    padding: 0 0 calc(146 * var(--u));
+  }
+
+  /*
+   * The promo film sits across the join between the white section and this dark one: a white
+   * band behind its top half carries on the white section above.
+   */
+  .promo {
+    position: relative;
+    isolation: isolate;
+    margin-bottom: calc(103 * var(--u));
+  }
+
+  .promo::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 50%;
+    z-index: -1;
+    background: var(--white);
   }
 
   .hosts {
@@ -658,7 +688,7 @@ const heroPoster = await getImage({ src: heroPosterSrc, width: 1920, format: 'we
     }
 
     .difference {
-      padding: 64px 0;
+      padding: 64px 0 32px;
     }
 
     .difference__inner {
@@ -678,7 +708,11 @@ const heroPoster = await getImage({ src: heroPosterSrc, width: 1920, format: 'we
     }
 
     .evening {
-      padding: 64px 0 72px;
+      padding: 0 0 72px;
+    }
+
+    .promo {
+      margin-bottom: 64px;
     }
 
     .hosts {

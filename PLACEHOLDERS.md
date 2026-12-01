@@ -10,6 +10,7 @@ the Figma, and open questions. Update it as items are resolved.
 - [x] Proceeds text (was "…supporting X families…") replaced with the Family support fund wording supplied by Matt.
 - [x] Sir Bradley Wiggins' subtitle is now "Olympic gold medallist and first British Tour de France winner." (was a copy of Baasit's).
 - [ ] "PLAY / This will be for a video once created." (below the footer in the Figma). **Not built yet**, waiting for the video.
+- [x] 2027 promo film (46 seconds, 1080p, with sound) under "It's time to make a difference", from Matt's mockup: it sits across the join between the white section and the dark one, in the same player as the Gallery film. Compressed from 59 MB to 17 MB at visually lossless quality (PSNR 51 dB); nothing is downloaded until play is pressed. The still is a frame 10 seconds in (the closing title card was tried, but the play button covered the title). Files: `src/assets/video/home-2027-promo.mp4` and `src/assets/images/home-2027-promo-poster.jpg`.
 - [ ] The "See how the Derby Gala Dinner 2026 unfolded." strip only has 3 photos in the Figma. They loop. (It uses its own 3 photos in `src/components/GalleryStrip.astro`, separate from the gallery folder.)
 
 ### Section backgrounds
