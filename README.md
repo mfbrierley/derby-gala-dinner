@@ -99,7 +99,7 @@ SFTP apps hide files starting with a dot (in Finder, Cmd + Shift + . shows them)
 | `src/pages/` | One file per page (`index.astro` is the home page) |
 | `src/layouts/Base.astro` | Page shell: `<head>`, fonts, header, footer, pop-ups |
 | `src/components/` | Header, footer, enquiry/contact pop-up and shared sections |
-| `src/assets/video/hero-bars.mp4` | Home hero background video (the poster is `src/assets/images/hero-bars-poster.jpg`, its first frame) |
+| `src/assets/video/hero-bars-desktop.mp4`, `hero-bars-mobile.mp4` | Home hero background videos: landscape for wide screens, portrait for tall ones such as phones (each poster is `src/assets/images/hero-bars-*-poster.jpg`, its first frame) |
 | `src/data/sponsors.ts` | Sponsor names, labels and logos (shown in the home hero and the footer) |
 | `src/styles/global.css` | Colours, fonts, buttons and the sizing system (see the comment at the top). `--type-scale` makes all text bigger or smaller (1 = Figma sizes) |
 | `src/assets/` | Images and SVGs from the Figma. Astro resizes the photos and converts them to WebP at build time |

@@ -10,6 +10,7 @@ the Figma, and open questions. Update it as items are resolved.
 - [x] Proceeds text (was "…supporting X families…") replaced with the Family support fund wording supplied by Matt.
 - [x] Sir Bradley Wiggins' subtitle is now "Olympic gold medallist and first British Tour de France winner." (was a copy of Baasit's).
 - [ ] "PLAY / This will be for a video once created." (below the footer in the Figma). **Not built yet**, waiting for the video.
+- [x] 2027 promo film (46 seconds, 1080p, with sound) under "It's time to make a difference", from Matt's mockup: it sits across the join between the white section and the dark one, in the same player as the Gallery film. Compressed from 59 MB to 17 MB at visually lossless quality (PSNR 51 dB); nothing is downloaded until play is pressed. The still is a frame 10 seconds in (the closing title card was tried, but the play button covered the title). Files: `src/assets/video/home-2027-promo.mp4` and `src/assets/images/home-2027-promo-poster.jpg`.
 - [ ] The "See how the Derby Gala Dinner 2026 unfolded." strip only has 3 photos in the Figma. They loop. (It uses its own 3 photos in `src/components/GalleryStrip.astro`, separate from the gallery folder.)
 
 ### Section backgrounds
@@ -17,7 +18,7 @@ the Figma, and open questions. Update it as items are resolved.
 - [x] Home and Your hosts: the top band fades to black on the left (behind the host photos), so the photos' dark backdrop boxes sit on plain black with no visible edge; the bars show on the right, behind the text. The backdrop's black was also matched to the page black (#080808). This replaces the stretched stripes image from the Figma.
 
 ### Home hero background
-- [x] The hero background is now the "Gala Bars Final 1920x1080" video from the 06.Backgrounds Drive folder (Matt). Re-encoded from 22 MB to 4.6 MB at visually lossless quality (PSNR 52 dB on the bars), no sound, loops seamlessly. Its first frame is the still image shown while it loads.
+- [x] The hero background is now the "Gala Bars Final … Glow" videos from Matt: 1920x1080 for wide screens and 1080x1920 for tall ones (phones, tablets held upright); only the one that fits the screen is downloaded, and if the screen is turned the other takes over. The picture is exactly as supplied, not re-encoded (8.8 MB and 7.9 MB; only the unused sound track was removed). They loop seamlessly. Each one's first frame (almost black) is the still image shown while it loads. (Replaces the earlier "Gala Bars Final 1920x1080" video.)
 - [ ] No pause / play button (removed at Matt's request). Accessibility guidelines ask for a way to pause anything that moves for more than 5 seconds, so this is a known gap; visitors who ask their device for reduced motion still get the still image.
 - [ ] Visitors whose device asks for reduced motion see the still image, and the video isn't downloaded.
 
