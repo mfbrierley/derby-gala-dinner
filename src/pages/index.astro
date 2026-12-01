@@ -16,8 +16,10 @@ import sponsorDrinks from '../assets/images/sponsor-drinks.jpg';
 import sponsorLounge from '../assets/images/sponsor-lounge.jpg';
 import ProductionCredit from '../components/ProductionCredit.astro';
 import VideoPlayer from '../components/VideoPlayer.astro';
-import heroVideo from '../assets/video/hero-bars.mp4?url';
-import heroPosterSrc from '../assets/images/hero-bars-poster.jpg';
+import heroVideoDesktop from '../assets/video/hero-bars-desktop.mp4?url';
+import heroVideoMobile from '../assets/video/hero-bars-mobile.mp4?url';
+import heroStillDesktop from '../assets/images/hero-bars-desktop-poster.jpg';
+import heroStillMobile from '../assets/images/hero-bars-mobile-poster.jpg';
 import promoVideo from '../assets/video/home-2027-promo.mp4?url';
 import promoStill from '../assets/images/home-2027-promo-poster.jpg';
 import { HEADLINE_SPONSOR, SUPPORTING_SPONSORS, PRODUCER } from '../data/sponsors';
@@ -38,8 +40,9 @@ const sponsors = [
 // ("A Volt7 production"), as in the Figma.
 const heroSupporting = SUPPORTING_SPONSORS.filter((sponsor) => sponsor.name !== PRODUCER.name);
 
-// Hero video poster (first frame of the video), as WebP.
-const heroPoster = await getImage({ src: heroPosterSrc, width: 1920, format: 'webp', quality: 80 });
+// Hero video posters (the first frame of each video), as WebP.
+const heroPosterDesktop = await getImage({ src: heroStillDesktop, width: 1920, format: 'webp', quality: 80 });
+const heroPosterMobile = await getImage({ src: heroStillMobile, width: 1080, format: 'webp', quality: 80 });
 
 // The 2027 promo film, below "It's time to make a difference": hosted on the site and played in the
 // site's own player (the same one as the Gallery film). The still is a frame from it (10 seconds in).
@@ -50,25 +53,34 @@ const promoPoster = await getImage({ src: promoStill, width: 1920, format: 'webp
   <!-- Hero -->
   <section class="hero">
     <!--
-      Background: "Gala Bars Final" video (from the 06.Backgrounds Drive folder), re-encoded to 4.6 MB
-      at visually lossless quality. The poster is its first frame, shown until it plays, if it can't,
-      and for visitors who ask for reduced motion (they never download the video). The script below
-      starts it.
+      Background: the "Gala Bars Final … Glow" videos from Matt, one landscape (1920 × 1080) for
+      wide screens and one portrait (1080 × 1920) for tall ones, such as phones. The picture is
+      exactly as supplied (only the unused sound track was taken out). Only the one that fits the
+      screen is shown and downloaded. Each poster is its video's first frame, shown until it
+      plays, if it can't, and for visitors who ask for reduced motion (they never download the
+      video). The script below starts it.
     -->
-    <video
-      class="hero__video"
-      muted
-      loop
-      playsinline
-      preload="none"
-      poster={heroPoster.src}
-      aria-hidden="true"
-      tabindex="-1"
-      disablepictureinpicture
-      data-hero-video
-    >
-      <source src={heroVideo} type="video/mp4" />
-    </video>
+    {
+      [
+        { orientation: 'landscape', src: heroVideoDesktop, poster: heroPosterDesktop.src },
+        { orientation: 'portrait', src: heroVideoMobile, poster: heroPosterMobile.src },
+      ].map((v) => (
+        <video
+          class={`hero__video hero__video--${v.orientation}`}
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster={v.poster}
+          aria-hidden="true"
+          tabindex="-1"
+          disablepictureinpicture
+          data-hero-video={v.orientation}
+        >
+          <source src={v.src} type="video/mp4" />
+        </video>
+      ))
+    }
 
     <div class="hero__inner">
       <p class="hero__date">22/04/27</p>
@@ -290,6 +302,19 @@ const promoPoster = await getImage({ src: promoStill, width: 1920, format: 'webp
     height: 100%;
     object-fit: cover;
     pointer-events: none;
+  }
+
+  /* Wide screens get the landscape video, tall ones (phones, tablets held upright) the portrait one. */
+  @media (orientation: landscape) {
+    .hero__video--portrait {
+      display: none;
+    }
+  }
+
+  @media (orientation: portrait) {
+    .hero__video--landscape {
+      display: none;
+    }
   }
 
   .hero__inner {
@@ -784,11 +809,26 @@ const promoPoster = await getImage({ src: promoStill, width: 1920, format: 'webp
 
 <script>
   // Hero background video: plays on its own, except for visitors who ask for reduced motion,
-  // who keep the still image (and don't download the video).
-  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  // who keep the still image (and don't download the video). Only the video that fits the screen's
+  // shape plays; if the screen turns (a phone or tablet rotated), the other one takes over.
+  const portrait = window.matchMedia('(orientation: portrait)');
+  const videos = {
+    landscape: document.querySelector<HTMLVideoElement>('[data-hero-video="landscape"]'),
+    portrait: document.querySelector<HTMLVideoElement>('[data-hero-video="portrait"]'),
+  };
 
-  if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    video.preload = 'auto';
-    video.play().catch(() => {}); // e.g. blocked by a battery saver: the still image stays
+  const playTheRightOne = () => {
+    const show = portrait.matches ? videos.portrait : videos.landscape;
+    const hide = portrait.matches ? videos.landscape : videos.portrait;
+    hide?.pause();
+    if (show) {
+      show.preload = 'auto';
+      show.play().catch(() => {}); // e.g. blocked by a battery saver: the still image stays
+    }
+  };
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    playTheRightOne();
+    portrait.addEventListener('change', playTheRightOne);
   }
 </script>
